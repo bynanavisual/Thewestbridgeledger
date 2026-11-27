@@ -138,6 +138,12 @@ a { color: inherit; }
 .rincones .plate:nth-child(4n+1) { transform: rotate(-.8deg); } .rincones .plate:nth-child(4n+2) { transform: rotate(.7deg) translateY(8px); } .rincones .plate:nth-child(4n+3) { transform: rotate(-.4deg); } .rincones .plate:nth-child(4n) { transform: rotate(.9deg) translateY(4px); }
 .rincones .plate .frame { padding: 4px; }
 .cap-note { margin: 0 0 1rem; color: var(--ink-2); font: italic 400 .95rem/1.4 var(--f-body); }
+.survey { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.6rem; background: var(--card); border: 1px dashed var(--ink); padding: .8rem 1.1rem; margin: 1rem 0 .4rem; box-shadow: 3px 4px 0 var(--shadow); }
+.survey > div { flex: 1 1 18rem; }
+.survey .lbl { display: block; margin-bottom: .25rem; color: var(--accent); }
+.survey h3 { margin: 0 0 .2rem; font: 700 1.3rem/1.1 var(--f-head); text-wrap: balance; }
+.survey p { margin: 0; color: var(--ink-2); }
+a.btn { display: inline-block; text-decoration: none; }
 
 /* about + footer */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem 3rem; padding-block: 1rem 2rem; align-items: center; }
@@ -573,6 +579,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ 
   'use strict';
   const SKEL = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
   const TITLE = 'The Westbridge Ledger';
+  const SURVEY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdxVhqEzxYBIgvI-QmL_ZJWAAqmr1LioFejvj2Mk3tW0TgOhg/viewform?usp=dialog';
   const FONTS = 'https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Narrow:wght@500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap';
   const CATS = ['Noticias locales', 'Comunidad', 'Cultura', 'Economía', 'Investigaciones'];
   const NAV = [['Inicio', 'all'], ['Noticias locales', 'Noticias locales'], ['Comunidad', 'Comunidad'], ['Cultura', 'Cultura'], ['Economía', 'Economía'], ['Investigaciones', 'Investigaciones'], ['Quiénes somos', 'about']];
@@ -627,6 +634,10 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ 
       const cur = (n[1] === st.cat) ? ' aria-current="true"' : '';
       return '<button type="button" data-act="nav" data-cat="' + esc(n[1]) + '"' + cur + '>' + esc(n[0]) + '</button>';
     }).join('') + '</nav>';
+  }
+  function surveyH() {
+    return '<aside class="survey" aria-label="Encuesta"><div><span class="lbl">Encuesta</span><h3>Responde nuestra encuesta</h3><p>Tu opinión nos ayuda a mejorar el periódico. Solo te llevará unos minutos.</p></div>' +
+      '<a class="btn" href="' + SURVEY_URL + '" target="_blank" rel="noopener noreferrer">Participar</a></aside>';
   }
   function storyH(a, s) {
     const photo = hasPhoto(a);
@@ -694,7 +705,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ 
     if (st.era === 'medieval') { renderMedieval(); return; }
     const s = data.site, arts = sorted();
     const shown = arts.find(a => a.id === st.view) || arts.find(a => a.featured) || arts[0] || null;
-    root.innerHTML = '<div class="wrap">' + stripH(s) + mastH(s) + navH() +
+    root.innerHTML = '<div class="wrap">' + stripH(s) + mastH(s) + navH() + surveyH() +
       (shown ? storyH(shown, s) : emptyStory()) +
       '<div class="lower' + ((s.noteTitle || s.noteText) ? '' : ' solo') + '">' + noteH(s) + latestH(arts, shown && shown.id) + '</div>' +
       communityH(arts, s) + aboutH(s) + footH(s) + '</div>';
