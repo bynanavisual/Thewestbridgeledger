@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Fang Gazette</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturCook:wght@700&display=swap">
+<style>
+/* Layout: broadsheet front page. Blackletter masthead, one lead story set in two columns, then a grid of short sections, then a lower band of small notices. */
+:root {
+  --bg: #d9d2bb;
+  --paper: #e4ddc7;
+  --fg: #1f1a15;
+  --muted: #5a5043;
+  --rule: #2b241c;
+  --accent: #7a1f24;
+  --wash: #cfc7ad;
+  --font-display: "UnifrakturCook", "Old English Text MT", "Times New Roman", serif;
+  --font-body: "IM Fell English", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-caps: "IM Fell English SC", "IM Fell English", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12100e;
+    --paper: #1a1713;
+    --fg: #e2d8bf;
+    --muted: #a39880;
+    --rule: #6d6150;
+    --accent: #d2685c;
+    --wash: #241f19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12100e;
+  --paper: #1a1713;
+  --fg: #e2d8bf;
+  --muted: #a39880;
+  --rule: #6d6150;
+  --accent: #d2685c;
+  --wash: #241f19;
+  color-scheme: dark;
+}
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-block: 1.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  max-width: 62rem;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  outline: 1px solid var(--rule);
+  outline-offset: 4px;
+  padding: clamp(1rem, 3.5vw, 2.5rem);
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Masthead */
+.masthead { text-align: center; padding-bottom: 1rem; }
+.masthead .motto {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 .25rem;
+  font-size: 1rem;
+}
+.masthead h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 13vw, 7rem);
+  line-height: 1;
+  margin: 0;
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+.dateline {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  font-family: var(--font-caps);
+  letter-spacing: .08em;
+  font-size: .95rem;
+  border-top: 3px double var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: .4rem 0;
+  margin-top: 1rem;
+}
+
+/* Section labels */
+.kicker {
+  font-family: var(--font-caps);
+  letter-spacing: .14em;
+  font-size: .95rem;
+  color: var(--accent);
+  margin: 0 0 .5rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.kicker::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+
+/* Lead story */
+.lead { padding-block: 1.75rem 1.5rem; border-bottom: 3px double var(--rule); }
+.lead h2 {
+  font-family: var(--font-caps);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  line-height: 1.12;
+  margin: 0 0 .5rem;
+  text-wrap: balance;
+}
+.byline { font-style: italic; color: var(--muted); margin: 0 0 1.25rem; }
+.cols { column-gap: 2.25rem; column-rule: 1px solid var(--rule); }
+.cols p { margin: 0 0 1rem; text-align: justify; hyphens: auto; }
+.cols p:first-child::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 4.4rem;
+  line-height: .8;
+  padding: .3rem .5rem 0 0;
+  color: var(--accent);
+}
+@media (min-width: 760px) { .cols { column-count: 2; } }
+.witnesses {
+  break-inside: avoid;
+  margin: 0 0 1rem;
+  padding: .75rem 1rem;
+  background: var(--wash);
+  border-left: 3px solid var(--accent);
+  list-style: none;
+}
+.witnesses li { padding: .15rem 0; }
+.witnesses li + li { border-top: 1px dotted var(--rule); }
+.notice { font-style: italic; text-align: center; margin: 1.25rem 0 0; }
+.quote { font-style: italic; }
+
+/* Section grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0;
+  border-bottom: 3px double var(--rule);
+}
+.sec { padding: 1.5rem 1.25rem; min-width: 0; border-top: 1px solid var(--rule); }
+.grid .sec:first-child { border-top: 0; }
+@media (min-width: 760px) {
+  .sec { border-top: 0; border-left: 1px solid var(--rule); }
+  .sec:first-child { border-left: 0; padding-left: 0; }
+  .sec:last-child { padding-right: 0; }
+}
+.sec h3 {
+  font-family: var(--font-caps);
+  font-weight: 400;
+  font-size: 1.2rem;
+  letter-spacing: .08em;
+  margin: 0 0 .75rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--rule);
+}
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { padding: .6rem 0; }
+.items li + li { border-top: 1px dotted var(--rule); }
+.items strong { font-weight: 400; font-family: var(--font-caps); font-size: 1.08rem; letter-spacing: .02em; }
+.items em { color: var(--muted); }
+
+/* Lower band */
+.band {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.75rem 2.25rem;
+  padding-top: 1.75rem;
+}
+.band section { min-width: 0; }
+.band h3 {
+  font-family: var(--font-caps);
+  font-weight: 400;
+  font-size: 1.1rem;
+  letter-spacing: .1em;
+  margin: 0 0 .6rem;
+  color: var(--accent);
+}
+.band h3::after { content: ""; display: block; border-top: 1px solid var(--rule); margin-top: .3rem; }
+.band p { margin: 0 0 .6rem; }
+.letter { margin: 0; padding: .75rem 1rem; border: 1px solid var(--rule); background: var(--wash); font-style: italic; }
+.letter cite { display: block; margin-top: .4rem; font-style: normal; font-size: .98rem; color: var(--muted); }
+.ads { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.ads li { border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: -4px; padding: .8rem .95rem; }
+.ads b { font-family: var(--font-caps); font-weight: 400; letter-spacing: .1em; color: var(--accent); }
+.signs { list-style: none; margin: 0; padding: 0; }
+.signs li { padding: .3rem 0; }
+.signs b { font-family: var(--font-caps); font-weight: 400; letter-spacing: .06em; }
+
+footer {
+  margin-top: 2rem;
+  padding-top: .75rem;
+  border-top: 3px double var(--rule);
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet { animation: rise .6s ease-out both; }
+  @keyframes rise { from { opacity: .0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+</style>
+
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <p class="motto">«Lo que el reino susurra, nos lo imprimimos»</p>
+    <h1>The Fang Gazette</h1>
+    <div class="dateline">
+      <span>Edición de la Luna Menguante</span>
+      <span>Precio: dos dineros de cobre</span>
+    </div>
+  </header>
+
+  <article class="lead">
+    <p class="kicker">Crónica del Reino</p>
+    <h2>Del Baile de la Luna Roja: el caballero sin nombre danzó con tres damas y ninguna de ellas recuerda su semblante</h2>
+    <p class="byline">Por nuestro cronista de salón, Edric Vane</p>
+
+    <div class="cols">
+      <p>Hay noches en que la nobleza olvida sus buenas maneras. La del Baile de la Luna Roja, celebrado en el Salón de los Espejos del castillo de Valmorren, será memorada por lo contrario: por un varón de cortesía intachable cuya faz nadie acierta a describir.</p>
+      <p>Según los asientos del mayordomo, el huésped no figuraba en la lista. No mostró carta de invitación ni sello de lacre, y el heraldo, que jura por su honra no haber abierto la boca, lo anunció empero: <em>«El Invitado»</em>. Sin título, sin casa, sin linaje. Cuantos allí se hallaban concuerdan en que entró poco pasada la medianoche, cuando la luna teñía de granate los ventanales y los violines acometían la tercera pavana.</p>
+      <p>Danzó primero con <strong>doña Isaude de Marren</strong>, quien afirmó sentir «la mano más fría que jamás tomé, y con todo, gentil». Luego con <strong>la baronesa Corvina Aldeth</strong>, que recuerda plática «sobre rosas y jaulas», mas no sabe decir de qué hablaron en verdad. La postrera fue <strong>la doncella Ysolde Vey</strong>, de dieciocho primaveras, que salió del salón sin aliento y con los ojos arrasados. Preguntada por la causa de su llanto, respondió: <em>«No lo sé. Tenía una voz que sonaba a despedida.»</em></p>
+      <p>Cuando este diario demandó a las tres damas una descripción para el retrato del alguacil, los resultados fueron asaz desconcertantes:</p>
+      <ul class="witnesses">
+        <li>Doña Isaude lo recuerda <strong>alto</strong>, aunque ignora cuánto.</li>
+        <li>La baronesa lo recuerda <strong>pálido</strong>, «como cera junto a la candela».</li>
+        <li>Ysolde recuerda tan solo <strong>unos guantes oscuros</strong> y el brillo de un broche de plata.</li>
+      </ul>
+      <p>Ninguna sabe si lucía barba, de qué color eran sus ojos ni cuál la forma de su sonrisa. Los juglares tampoco ayudan: el primer violín asevera que «tañía mejor mientras él estuvo en la pista» y que, en perdiéndolo de vista, <strong>«olvidóseme la melodía que llevo media vida tocando»</strong>.</p>
+      <p>El huésped abandonó la sala al postrer toque de campana, sin despedirse de nadie. Los criados hallaron sobre el pavimento una <strong>rosa negra</strong> sin tallo y la copa que había tomado, intacta. El vino, dícese, se había tornado del color de la tinta.</p>
+      <p>El Consejo del Colmillo ha proclamado que no hay motivo de alarma. El capitán de la guardia, en cambio, ha doblado las rondas nocturnas en torno a Valmorren. Y doña Isaude ha mandado, con discreción, <strong>que se cubran los espejos de su alcoba</strong>.</p>
+    </div>
+    <p class="notice">Quien tenga noticia del Invitado, acuda a esta redacción. Guardaráse el secreto, y también la memoria.</p>
+  </article>
+
+  <div class="grid">
+    <section class="sec">
+      <h3>Portada y Política</h3>
+      <ul class="items">
+        <li><strong>El Rey Ausente cumple siete lunas sin comparecer en la corte.</strong> <em>La regente lo niega; los criados hablan de una puerta sellada en la torre norte.</em></li>
+        <li><strong>Los lobos descienden de las montañas antes de la primera helada.</strong> <em>Dicen los pastores que no vienen a cazar, sino a huir.</em></li>
+        <li><strong>El Consejo del Colmillo aprueba un tributo sobre la sombra.</strong> <em>Toda casa que proyecte más de dos sombras habrá de pagar gabela.</em></li>
+      </ul>
+    </section>
+    <section class="sec">
+      <h3>Sucesos y Crímenes</h3>
+      <ul class="items">
+        <li><strong>Hallan a un boticario con los labios cosidos con hilo de plata.</strong> <em>La guardia sospecha de una secta de silenciadores.</em></li>
+        <li><strong>La Dama del Velo hurta la campana de la catedral... y la devuelve afinada.</strong></li>
+        <li><strong>Ladrón de espejos infunde pavor en el barrio de los Cuervos.</strong> <em>Solo se lleva aquellos que reflejan cosa distinta de quien en ellos se mira.</em></li>
+      </ul>
+    </section>
+    <section class="sec">
+      <h3>Magia y Sociedad Arcana</h3>
+      <ul class="items">
+        <li><strong>El Gremio de Magos suspende los hechizos de fuego</strong> <em>tras el incendio de la biblioteca.</em></li>
+        <li><strong>Aprendiz muda en candelabro a su maestro.</strong> <em>El tribunal debate si es delito o desdicha de la enseñanza.</em></li>
+        <li><strong>Escasea la sal bendita:</strong> <em>los exorcistas cobran el triple.</em></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="sec">
+      <h3>Bestiario y Viajes</h3>
+      <ul class="items">
+        <li><strong>Avistan un dragón mozo en las ciénagas de Morrowen.</strong> <em>No escupe fuego, solo hipa humo, y los labriegos le dejan pan en ofrenda.</em></li>
+        <li><strong>Caravana extraviada reaparece tras tres meses,</strong> <em>con el mismo polvo en las botas y sin haber envejecido un solo día.</em></li>
+        <li><strong>Peligro en el Bosque Hueco:</strong> <em>las sendas mudan de lugar al caer la noche. El Gremio de Guías publica nuevo mapa cada semana.</em></li>
+      </ul>
+    </section>
+    <section class="sec">
+      <h3>Corte, Escándalos y Cultura</h3>
+      <ul class="items">
+        <li><strong>Baile de la Luna Roja</strong> <em>(véase la crónica principal).</em></li>
+        <li><strong>El trovador del Duque, acusado de herejía por una balada en demasía pegadiza.</strong> <em>La Iglesia afirma que «se prende en la cabeza como un conjuro».</em></li>
+        <li><strong>Duelo a medianoche entre dos condes por un manuscrito.</strong> <em>Ambos juran ser su autor.</em></li>
+      </ul>
+    </section>
+    <section class="sec">
+      <h3>Economía y Mercado</h3>
+      <ul class="items">
+        <li><strong>Sube el precio del hierro frío.</strong> <em>Los herreros acusan al Gremio de acaparar.</em></li>
+        <li><strong>Mercader vende «agua de unicornio» a media ciudad.</strong> <em>Resulta ser agua de pozo con purpurina.</em></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="band">
+    <section>
+      <h3>Cartas al Director</h3>
+      <blockquote class="letter">
+        «Mi vecino afirma ser vampiro, mas sale a pasear de día. Exijo pesquisa.»
+        <cite>Un ciudadano acongojado, calle del Tejo</cite>
+      </blockquote>
+    </section>
+
+    <section>
+      <h3>Anuncios Clasificados</h3>
+      <ul class="ads">
+        <li><b>Se busca</b> caballero para escoltar una carta que <em>no ha de abrirse</em>. Pago generoso. Pregúntese por <strong>Hildra</strong>.</li>
+        <li><b>Se vende</b> espejo de cuerpo entero. Poco uso. Ya no devuelve el reflejo de su anterior dueño.</li>
+        <li><b>Se ofrece</b> sombra de repuesto. Abstenerse curiosos del Consejo.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Horóscopo Lunar</h3>
+      <ul class="signs">
+        <li><b>Lobo:</b> Hoy aullar no te traerá respuestas, mas sí vecinos airados.</li>
+        <li><b>Cuervo:</b> Una carta sin remitente mudará tu semana. No la abras en domingo.</li>
+        <li><b>Rosa:</b> Desconfía de quien danza bien y no deja huella.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Consejo del Alquimista</h3>
+      <p class="quote">«Nunca mezcléis plata y azufre con prisa, ni ante testigos.»</p>
+      <h3 style="margin-top:1.25rem">Receta de la Semana</h3>
+      <p><strong>Estofado de raíz de mandrágora.</strong> Cuézase a fuego lento con cebolla, tomillo y vino tinto. <em>Importa sobremanera: no gritar al arrancarla.</em></p>
+    </section>
+
+    <section>
+      <h3>Obituarios Curiosos</h3>
+      <p><strong>Pasó de esta vida a los 312 años de causa natural.</strong> Su familia porfía en que <em>aún se mueve</em>.</p>
+    </section>
+  </div>
+
+  <footer>
+    The Fang Gazette se imprime en la calle de la Tinta Negra. Vedada su lectura en voz alta durante las tormentas.
+  </footer>
+</div>
+</body>
+</html>
